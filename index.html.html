@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>График дежурств</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .period {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        .today-info {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 18px 25px;
+            text-align: center;
+            font-size: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .today-info span {
+            font-weight: bold;
+            color: #f1c40f;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 8px 15px;
+            border-radius: 30px;
+        }
+        .table-container {
+            overflow-x: auto;
+            padding: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto;
+            font-size: 16px;
+        }
+        th {
+            background-color: #2c3e50;
+            color: white;
+            padding: 18px 15px;
+            text-align: center;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f8ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        .team-cell {
+            font-weight: 600;
+            border-radius: 6px;
+            padding: 12px 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .date-cell {
+            font-weight: 500;
+            min-width: 120px;
+        }
+        .day-cell {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        .current-date {
+            background-color: #fff8e1 !important;
+            box-shadow: 0 0 0 3px #f1c40f;
+            font-weight: bold !important;
+        }
+        .current-date .date-cell {
+            color: #e74c3c;
+            font-weight: 700;
+        }
+        .team1 { background-color: #FFD700; color: #333; }
+        .team2 { background-color: #87CEEB; color: #333; }
+        .team3 { background-color: #98FB98; color: #333; }
+        .team4 { background-color: #FFB6C1; color: #333; }
+        .team5 { background-color: #DDA0DD; color: #333; }
+        .team6 { background-color: #FFA07A; color: #333; }
+        .team7 { background-color: #B0E0E6; color: #333; }
+        .empty-cell {
+            background-color: #f5f5f5;
+            color: #999;
+            font-style: italic;
+        }
+        @media (max-width: 992px) {
+            .today-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            th, td {
+                padding: 12px 10px;
+            }
+        }
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 0;
+            }
+            table {
+                font-size: 14px;
+            }
+            th, td {
+                padding: 10px 8px;
+            }
+        }
+        .legend {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-top: 1px solid #e0e0e0;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>График дежурств</h1>
+            <div class="period">с 26.08.2025 по 30.09.2025</div>
+        </header>
+        
+        <div class="today-info">
+            <div>Сегодня: <span id="current-date">26 августа 2025, вторник</span></div>
+            <div>Дежурные: <span id="today-team">Гавр/Призрак</span></div>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Дежурные</th>
+                        <th>Дата</th>
+                        <th>Дежурные</th>
+                        <th>Дата</th>
+                        <th>Дежурные</th>
+                        <th>Дата</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="team-cell team1">Гавр/Призрак</td>
+                        <td class="date-cell current-date">26.08.2025<div class="day-cell">вторник</div></td>
+                        <td class="team-cell team6">Стрела/Тим</td>
+                        <td class="date-cell">07.09.2025<div class="day-cell">воскресенье</div></td>
+                        <td class="team-cell team4">Остап/Рус</td>
+                        <td class="date-cell">19.09.2025<div class="day-cell">пятница</div></td>
+                    </tr>
+                    <tr>
+                        <td class="team-cell team2">Панама/Братишка</td>
+                        <td class="date-cell">27.08.2025<div class="day-cell">среда</div></td>
+                        <td class="team-cell team7">Жам/Композитор</td>
+                        <td class="date-cell">08.09.2025<div class="day-cell">понедельник</div></td>
+                        <td class="team-cell team5">Пиля/Морган</td>
+                        <td class="date-cell">20.09.2025<div class="day-cell">суббота</div></td>
+                    </tr>
+                    <tr>
+                        <td class="team-cell team3">француз/Крест</td>
+                        <td class="date-cell">28.08.2025<div class="day-cell">четверг</div></td>
+                        <td class="team-cell team1">Гавр/Призрак</td>
+                        <td class="date-cell">09.09.2025<div class="day-cell">вторник</div></td>
+                        <td class="team-cell team6">Стрела/Тим</td>
+                        <td class="date-cell">21.09.2025<div class="day-cell">воскресенье</div></td>
+                    </tr>
+                    <tr>
+                        <td class="team-cell team4">Остап/Рус</td>
+                        <td class="date-cell">29.08.2025<div class="day-cell">пятница</div></td>
+                        <td class="team-cell team2">Панама/Братишка</td>
+                        <td class="date-cell">10.09.2025<div class="day-cell">среда</div></td>
+                        <td class="team-cell team7">Жам/Композитор</td>
+                        <td class="date-cell">22.09.2025<div class="day-cell">понедельник</div></td>
+                    </tr>
+                    <tr>
+                        <td class="team-cell team5">Пиля/Морган</td>
+                        <td class="date-cell">30.08.2025<div class="day-cell">суббота</div></td>
+                        <td class="team-cell team3">француз/Крест</td>
+                        <td class="date-cell">11.09.2025<div class="day-cell">четверг</div></td>
+                        <td class="team-cell team1">Гавр/Призрак</td>
+                        <td class="date-cell">23.09.2025<div class="day-cell">вторник</div></td>
+                    </tr>
+                    <tr>
+                        <td class="team-cell team6">Стрела/Тим</td>
+                        <td class="date-cell">31.08.2025<div class="day-cell">воскресенье</div></td>
+                        <td class="team-cell team4">Остап/Рус</td>
+                        <td class="date-cell">12.09.2025<div class="day-cell">пятница</div></td>
+                        <td class="team-cell team2">Панама/Братишка</td>
+                        <td class="date-cell">24.09.2025<div class="day-cell">среда</div></td>
+                    </tr>
+                    <tr>
+                        <td class="team-cell team7">Жам/Композитор</td>
+                        <td class="date-cell">01.09.2025<div class="day-cell">понедельник</div></td>
+                        <td class="team-cell team5">Пиля/Морgan</td>
+                        <td class="date-cell">13.09.2025<div class="day-cell">суббота</div></td>
+                        <td class="team-cell team3">француз/Крест</td>
+                        <td class="date-cell">25.09.2025<div class="day-cell">четверг</div></td>
+                    </tr>
+                    <tr>
+                        <td class="team-cell team1">Гавр/Призрак</td>
+                        <td class="date-cell">02.09.2025<div class="day-cell">вторник</div></td>
+                        <td class="team-cell team6">Стрела/Тим</td>
+                        <td class="date-cell">14.09.2025<div class="day-cell">воскресенье</div></td>
+                        <td class="team-cell team4">Остап/Рус</td>
+                        <td class="date-cell">26.09.2025<div class="day-cell">пятница</div></td>
+                    </tr>
+                    <tr>
+                        <td class="team-cell team2">Панама/Братишка</td>
+                        <td class="date-cell">03.09.2025<div class="day-cell">среда</div></td>
+                        <td class="team-cell team7">Жам/Композитор</td>
+                        <td class="date-cell">15.09.2025<div class="day-cell">понедельник</div></td>
+                        <td class="team-cell team5">Пиля/Морган</td>
+                        <td class="date-cell">27.09.2025<div class="day-cell">суббота</div></td>
+                    </tr>
+                    <tr>
+                        <td class="team-cell team3">француз/Крест</td>
+                        <td class="date-cell">04.09.2025<div class="day-cell">четверг</div></td>
+                        <td class="team-cell team1">Гавр/Призрак</td>
+                        <td class="date-cell">16.09.2025<div class="day-cell">вторник</div></td>
+                        <td class="team-cell team6">Стрела/Тим</td>
+                        <td class="date-cell">28.09.2025<div class="day-cell">воскресенье</div></td>
+                    </tr>
+                    <tr>
+                        <td class="team-cell team4">Остап/Рус</td>
+                        <td class="date-cell">05.09.2025<div class="day-cell">пятница</div></td>
+                        <td class="team-cell team2">Панама/Братишка</td>
+                        <td class="date-cell">17.09.2025<div class="day-cell">среда</div></td>
+                        <td class="team-cell team7">Жам/Композитор</td>
+                        <td class="date-cell">29.09.2025<div class="day-cell">понедельник</div></td>
+                    </tr>
+                    <tr>
+                        <td class="team-cell team5">Пиля/Морган</td>
+                        <td class="date-cell">06.09.2025<div class="day-cell">суббота</div></td>
+                        <td class="team-cell team3">француз/Крест</td>
+                        <td class="date-cell">18.09.2025<div class="day-cell">четверг</div></td>
+                        <td class="team-cell team1">Гавр/Призрак</td>
+                        <td class="date-cell">30.09.2025<div class="day-cell">вторник</div></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #FFD700;"></div>
+                <span>Гавр/Призрак</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #87CEEB;"></div>
+                <span>Панама/Братишка</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #98FB98;"></div>
+                <span>француз/Крест</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #FFB6C1;"></div>
+                <span>Остап/Рус</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #DDA0DD;"></div>
+                <span>Пиля/Морган</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #FFA07A;"></div>
+                <span>Стрела/Тим</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #B0E0E6;"></div>
+                <span>Жам/Композитор</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Функция для определения сегодняшней даты и обновления информации
+        function updateCurrentDate() {
+            const now = new Date();
+            const options = { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' };
+            const dateString = now.toLocaleDateString('ru-RU', options);
+            
+            // Находим элемент для отображения даты
+            document.getElementById('current-date').textContent = dateString;
+            
+            // Убираем выделение со всех дат
+            const allDateCells = document.querySelectorAll('.date-cell');
+            allDateCells.forEach(cell => cell.classList.remove('current-date'));
+            
+            // Находим ячейку с сегодняшней датой и выделяем ее
+            const todayFormatted = now.toLocaleDateString('ru-RU', { 
+                day: '2-digit', 
+                month: '2-digit', 
+                year: 'numeric' 
+            }).replace(/\./g, '.');
+            
+            for (let cell of allDateCells) {
+                if (cell.textContent.includes(todayFormatted)) {
+                    cell.classList.add('current-date');
+                    
+                    // Находим дежурных на сегодня
+                    const row = cell.parentElement;
+                    const teamCell = row.querySelector('.team-cell');
+                    if (teamCell && !teamCell.classList.contains('empty-cell')) {
+                        document.getElementById('today-team').textContent = teamCell.textContent;
+                    }
+                    break;
+                }
+            }
+        }
+        
+        // Вызываем функцию при загрузке страницы
+        document.addEventListener('DOMContentLoaded', updateCurrentDate);
+    </script>
+</body>
+</html>
