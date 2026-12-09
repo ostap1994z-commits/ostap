@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><title>Спектр — студия инструментов</title>
+<style>@@CSS@@</style>
+</head><body data-mode="@@MODE@@" data-default="@@DEFAULT@@">
+<a class="skip" href="#workspace">К инструменту</a>
+<div class="shell">
+<aside class="rail">
+<a href="#studio" class="brand" aria-label="Спектр, обзор студии"><i class="brandmark" aria-hidden="true"><b></b><b></b><b></b><b></b></i>Спектр<span>.</span></a>
+<a class="studio-nav" data-tab="studio" href="#studio"><i data-icon="grid"></i>Обзор студии</a><div class="railhead">Инструменты</div>
+<nav aria-label="Инструменты">
+<a href="#date" data-tab="date"><i data-icon="calendar"></i><span>Календарь</span><small>01</small></a>
+<a href="#counter" data-tab="counter"><i data-icon="sliders"></i><span>Счётчик</span><small>02</small></a>
+<a href="#hello" data-tab="hello"><i data-icon="user"></i><span>Приветствие</span><small>03</small></a>
+<a href="#calc" data-tab="calc"><i data-icon="calc"></i><span>Калькулятор</span><small>04</small></a>
+</nav>
+<a class="review-nav" href="#review" data-tab="review"><i data-icon="book"></i><span>Разбор проекта</span></a>
+<div class="railfoot"><span class="author-icon">С</span><div><strong>Учебная практика</strong><small>Full-stack · 4 семестр</small></div></div>
+</aside>
+<main id="workspace" tabindex="-1">
+<header class="topbar"><div class="crumb"><i data-icon="grid"></i><span>Студия инструментов</span><b>/</b><strong id="crumb">Календарь</strong></div><div class="topactions"><a class="review-mobile" href="#review" data-tab="review">Разбор проекта</a><button aria-label="Как пользоваться" class="helpbtn" id="guide-open" type="button"><i data-icon="book"></i><span>Как пользоваться</span></button></div></header>
+<div class="content">
+<section class="hero" aria-labelledby="heading"><canvas id="sculpture" aria-hidden="true"></canvas>
+<div class="hero-copy"><div class="hero-code"><em></em><span id="case-code">МОДУЛЬ 01 / 04</span></div>
+<h1 id="heading">Календарь<br><span>рождения</span></h1>
+<p id="intro">Переведите дату в световую матрицу и узнайте, каким был день рождения.</p><div id="hero-actions" hidden><a class="hero-btn" id="tour-launch" href="#tour" target="_blank" rel="noopener">Начать показ <i data-icon="arrow"></i></a><button type="button" id="hero-run">Проверить сборку</button></div></div>
+<div class="hero-scale" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></section>
+
+<article class="card tourbar" id="tour-bar" hidden><button class="iconbtn tourclose" id="tour-close" aria-label="Завершить показ"><i data-icon="x"></i></button><span class="mono tiny" id="tour-step"></span><h2 id="tour-title"></h2><p id="tour-text"></p><div class="tourcontrols"><button type="button" class="solid" id="tour-try">Показать результат</button><button type="button" class="linkbtn" id="tour-prev">← Назад</button><button type="button" class="linkbtn" id="tour-next">Дальше →</button></div><div role="status" id="tour-result"></div></article>
+@@STUDIO@@
+<section id="date" class="module" aria-label="Календарь рождения">
+<div class="sectiontitle"><h2>Рабочее поле</h2><span class="sectionnote"><i></i><span id="selected-date">29 февраля 2000</span></span></div>
+<div class="workgrid"><article class="card instrument">
+<div class="cardhead"><h3><i data-icon="matrix"></i>Матричное табло</h3><span class="mono tiny">ДД / ММ / ГГГГ</span></div>
+<div class="display" id="date-display"><div class="screenhead"><span><b></b>ВЫВОД ДАТЫ</span><span id="screen-format">LED</span></div>
+<div id="led" role="img"></div><pre id="console-out" hidden></pre><div class="ruler" aria-hidden="true"></div></div>
+<div class="toolbar"><div class="seg" aria-label="Вид табло"><button id="led-tab" aria-pressed="true" type="button">Матрица</button><button id="console-tab" aria-pressed="false" type="button">Консоль</button></div><button class="iconbtn" id="copy-stars" aria-label="Скопировать дату звёздочками" title="Скопировать вывод"><i data-icon="copy"></i></button></div>
+</article><article class="card inputcard"><div class="cardhead"><h3><i data-icon="tune"></i>Параметры даты</h3></div>
+<form id="date-form" novalidate><div class="datefields"><label>День<input id="day" value="29" inputmode="numeric" maxlength="2"></label><label>Месяц<input id="month" value="02" inputmode="numeric" maxlength="2"></label><label>Год<input id="year" value="2000" inputmode="numeric" maxlength="4"></label></div>
+<button class="primary" type="submit">Рассчитать дату <i data-icon="arrow"></i></button>
+<p class="err" role="alert" id="date-error" hidden></p></form>
+<div class="examples"><span>Примеры</span><button type="button" data-date="2000-02-29">29.02.2000</button><button type="button" data-date="2001-01-01">01.01.2001</button></div>
+</article></div>
+<div class="metrics" aria-live="polite">
+<article><i class="metricicon lilac" data-icon="calendar"></i><div><span>День недели</span><strong id="weekday"></strong></div></article>
+<article><i class="metricicon peach" data-icon="clock"></i><div><span>Полных лет</span><strong id="age"></strong></div></article>
+<article><i class="metricicon mint" data-icon="orbit"></i><div><span>Тип года</span><strong id="leap"></strong></div></article>
+</div><div class="dateextra"><article class="card monthcard"><div class="cardhead"><h3 id="month-title">Месяц рождения</h3><span class="tiny mono" id="ordinal-day"></span></div><div class="month-grid" id="month-grid" aria-label="Календарь месяца рождения"></div></article>
+<article class="card timelinecard"><div class="cardhead"><h3><i data-icon="orbit"></i>Следующий день рождения</h3></div><strong id="next-days"></strong><p id="next-date"></p><div class="yeartrack"><i id="year-progress"></i></div><p id="life-days"></p><button class="outline" type="button" id="date-poster">Скачать карточку PNG ↓</button></article></div></section>
+
+<section id="counter" class="module" hidden aria-label="Счётчик">
+<div class="sectiontitle"><h2>Пульт счётчика</h2><span class="mono tiny">−10 … +10</span></div><div class="counter-stage" id="counter-stage"><button type="button" class="focus-counter" id="focus-counter">Развернуть пульт</button><article class="card countercard">
+<div class="cardhead"><h3><i data-icon="sliders"></i>Текущее значение</h3><button class="iconbtn" id="reset-count" title="Сбросить счётчик" aria-label="Сбросить счётчик"><i data-icon="reset"></i></button></div>
+<output id="result" data-sign="zero" aria-label="Текущее значение">0</output><div class="meter" aria-hidden="true" id="meter"></div>
+<div class="bounds"><span>−10</span><span>0</span><span>+10</span></div><div class="pair"><button id="minus" aria-label="Минус один">−</button><button id="plus" aria-label="Плюс один">+</button></div>
+<div id="notice" role="status"></div><div class="tracehead"><small>История сигнала</small><button class="linkbtn" id="undo-count" type="button" disabled>↶ Отменить шаг</button></div><canvas id="signal-trace" width="580" height="74" aria-label="График последних значений"></canvas></article></div></section>
+
+<section id="hello" class="module" hidden aria-label="Приветствие">
+<div class="sectiontitle"><h2>Карточка посетителя</h2><span class="sectionnote"><i></i>@@SERVICE@@</span></div>
+<div class="workgrid"><article class="badgecard"><div class="badgeheading"><span class="mono">СПЕКТР / ГОСТЬ</span><i data-icon="orbit"></i></div><div id="avatar" aria-hidden="true">✳</div>
+<h3 id="greet-heading">@@GREETING@@</h3><p id="greet-caption">Персональная карточка текущей сессии</p><button class="outline" id="guest-poster" type="button" disabled>Скачать пропуск PNG ↓</button></article>
+<article class="card inputcard"><div class="cardhead"><h3><i data-icon="user"></i>Имя посетителя</h3></div>
+<form id="greet-form" method="post" action="#hello" novalidate>@@TOKEN@@<label for="id_name">Как к вам обращаться?</label><input id="id_name" name="name" maxlength="80" autocomplete="given-name" value="@@VALUE@@" aria-describedby="greet-error"><p class="err" id="greet-error" role="alert">@@ERROR@@</p>
+<button class="primary" type="submit">Submit <i data-icon="arrow"></i></button></form>
+<p class="hint">@@NOTE@@</p></article></div></section>
+
+<section id="calc" class="module" hidden aria-label="Калькулятор">
+<div class="sectiontitle"><h2>Вычисления</h2><span class="mono tiny">A × B</span></div>
+<div class="workgrid"><article class="card inputcard"><div class="cardhead"><h3><i data-icon="calc"></i>Операнды</h3></div>
+<form id="calc-form"><div class="pair"><label>Число A<input id="first" inputmode="decimal" placeholder="Например, 12"></label><label>Число B<input id="second" inputmode="decimal" placeholder="Например, 4"></label></div>
+<div class="operators"><button type="submit" data-operation="sum"><b>+</b>Сумма</button><button type="submit" data-operation="difference"><b>−</b>Разность</button><button type="submit" data-operation="product"><b>×</b>Произведение</button><button type="submit" data-operation="quotient"><b>÷</b>Деление</button></div></form>
+<label class="precision">Знаков после запятой при делении <select id="digits"><option>2</option><option>6</option><option selected>12</option></select></label><div class="calcresult"><small id="calc-label">Результат</small><output id="answer" aria-live="polite"></output></div></article>
+<article class="card inputcard historycard"><div class="cardhead"><h3><i data-icon="clock"></i>История</h3><button class="iconbtn" id="clear-history" title="Очистить историю" aria-label="Очистить историю" disabled><i data-icon="trash"></i></button></div>
+<p class="hint" id="history-empty">Здесь появятся последние восемь вычислений. Нажмите на запись, чтобы вернуть числа в поля.</p><ol id="history"></ol><button type="button" class="outline" id="calc-csv" disabled>Экспорт истории CSV ↓</button></article></div></section>
+
+@@REVIEW@@
+<footer><span>Спектр <b>/</b> Студия инструментов</span><span>Учебная практика · Синергия</span></footer>
+</div></main></div>
+<dialog id="guide"><button class="iconbtn x" aria-label="Закрыть" id="guide-close"><i data-icon="x"></i></button><h2>Как пользоваться</h2><div id="guide-text"></div><button class="primary" id="guide-ok">Понятно</button></dialog>
+<div id="toast" role="status" hidden></div>
+<script>@@JS@@</script></body></html>

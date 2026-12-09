@@ -1,0 +1,22 @@
+<section id="review" class="module" hidden aria-label="Инженерный разбор">
+<div class="sectiontitle"><h2>Как работает приветствие</h2><span class="mono tiny">Django / SQLite</span></div>
+<div class="metrics reviewmetrics">
+<article><i class="metricicon lilac" data-icon="grid"></i><div><span>Автотесты Django</span><strong>10 сценариев</strong></div></article>
+<article><i class="metricicon peach" data-icon="clock"></i><div><span>Замер страницы</span><strong>100 запросов</strong></div></article>
+<article><i class="metricicon mint" data-icon="matrix"></i><div><span>SQL на повторный GET</span><strong>2 запроса</strong></div></article>
+</div>
+<article class="card reviewcard"><h3>От формы до карточки</h3><div class="flow">
+<div><small>01 / ВВОД</small><strong>Форма имени</strong><p>Проверяет пробелы и длину до 80 символов.</p></div>
+<div><small>02 / ЗАПИСЬ</small><strong>Модель Django</strong><p>Сохраняет имя в SQLite и ключ записи в сессии.</p></div>
+<div><small>03 / ОТВЕТ</small><strong>Приветствие</strong><p>После перенаправления GET выводит имя владельца сессии.</p></div></div></article>
+<article class="card reviewcard"><h3>Девять критериев оценки</h3>
+<details open><summary>Функциональность</summary><p>Корректное имя создаёт одну запись. Обновление страницы повторяет только чтение. В другой сессии открывается пустая карточка.</p></details>
+<details><summary>Производительность</summary><p>Скрипт measure.py использует временную базу, десять прогревочных обращений и сто измерений тестовым клиентом. Два SQL-запроса нужны для чтения сессии и имени. Время сети и отрисовки измеряется отдельно от этой методики.</p></details>
+<details><summary>Удобство использования</summary><p>Поле связано с подписью. Сообщение об ошибке появляется рядом с вводом и доступно экранному диктору. С клавиатуры форму отправляют клавишей Enter.</p></details>
+<details><summary>Безопасность</summary><p>Штатный CSRF-токен включён в форму. В тесте POST без токена отклонён с кодом 403. Django экранирует вывод, а имя выбирается по идентификатору из текущей сессии.</p></details>
+<details><summary>Масштабируемость</summary><p>Локальная версия рассчитана на одного пользователя за компьютером. Перед многопользовательской эксплуатацией требуются замеры параллельной записи в БД и сравнение задержек SQLite и PostgreSQL.</p></details>
+<details><summary>Сопровождаемость</summary><p>Модель, форма и представление хранятся отдельно. Общий интерфейс и автономную демонстрацию собирает один скрипт. Изменение макета попадает в обе версии.</p></details>
+<details><summary>Переносимость</summary><p>Для быстрого просмотра достаточно браузера. Полная версия использует Python и локальную базу. В комплекте есть автономные пакеты зависимостей и сценарий запуска для Windows.</p></details>
+<details><summary>Качество кода</summary><p>Граница длины имени задана в модели и используется формой. Перенаправление после POST предотвращает повторную отправку при обычном обновлении страницы.</p></details>
+<details><summary>Тестирование</summary><p>Проверяются диагностическая транзакция, допустимый HTTP-метод, первая загрузка, сохранение, пустой ввод, 80/81 символ, обновление и изоляция сессий, экранирование, CSRF и удалённая из базы запись.</p></details>
+</article></section>
