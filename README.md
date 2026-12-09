@@ -2,7 +2,7 @@
 
 Локальная студия из четырёх инструментов и инженерного разбора. Основа — индивидуальное задание по учебной практике 4-го семестра, направление 02.03.03.
 
-[Скачать весь проект с GitHub](https://github.com/ostap1994z-commits/ostap/archive/refs/heads/spektr-praktika.zip)
+[Открыть демонстрацию в браузере](https://htmlpreview.github.io/?https://github.com/ostap1994z-commits/ostap/blob/spektr-praktika/Spektr.html) · [Скачать весь проект с GitHub](https://github.com/ostap1994z-commits/ostap/archive/refs/heads/spektr-praktika.zip)
 
 ## Два способа открыть
 
